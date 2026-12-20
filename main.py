@@ -46,11 +46,31 @@ def check_square_jpeg(payload):
     raise AssertionError("no JPEG start-of-frame segment found")
 
 
+def evidence_against_the_cat():
+    # The joke in one inventory, each item visible in the single frame:
+    # the fallen mug, the flood, the paw prints, and the witness. The
+    # orange cat's whole defence is looking at the ceiling instead.
+    return [
+        "one mug on its side, still under the suspect's paw",
+        "one coffee flood spreading across the kitchen table",
+        "coffee paw prints leading away from the spill",
+        "one grey kitten pointing and screaming the accusation",
+        "one orange cat studying the ceiling, innocent as weather",
+    ]
+
+
+def report_evidence():
+    for index, item in enumerate(evidence_against_the_cat(), start=1):
+        print(f"evidence {index}: {item}")
+    print("verdict: the paw never left the mug, so wasn't me fails")
+
+
 def main():
     payload = read_entry()
     width, height = check_square_jpeg(payload)
     print(f"guilty cat frame verified: {width}x{height}, paw still on it")
     print("evidence: 1 mug down, 1 coffee flood, 1 kitten witness pointing")
+    report_evidence()
     assert len(payload) > 200_000, "picture is too thin to carry real detail"
     assert payload[-2:] == b"\xff\xd9", "entry.jpg has no JPEG end marker"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
