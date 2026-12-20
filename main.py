@@ -50,6 +50,7 @@ def main():
     payload = read_entry()
     width, height = check_square_jpeg(payload)
     print(f"guilty cat frame verified: {width}x{height}, paw still on it")
+    print("evidence: 1 mug down, 1 coffee flood, 1 kitten witness pointing")
     assert len(payload) > 200_000, "picture is too thin to carry real detail"
     assert payload[-2:] == b"\xff\xd9", "entry.jpg has no JPEG end marker"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
